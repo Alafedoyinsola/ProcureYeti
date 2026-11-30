@@ -95,6 +95,15 @@ ProcureYeti explicitly separates off-chain coordination from immutable on-chain 
   - `@mysten/dapp-kit-react` `^2.1.45` (Sui wallet connection and programmable transaction block signing)
 - **Code Quality:** ESLint `9` with strict Next.js configuration
 
+### Repository Layout
+
+| Path | Contents |
+|---|---|
+| [`contracts/sources/procureyeti.move`](contracts/sources/procureyeti.move) | The `procureyeti::procureyeti` Move module |
+| [`contracts/tests/procureyeti_tests.move`](contracts/tests/procureyeti_tests.move) | 18 Move unit tests |
+| `contracts/Move.toml`, `Published.toml` | Package manifest and published testnet addresses |
+| [`web/`](web/README.md) | Next.js frontend (workspaces, policy engine, Sui wallet integration) |
+
 ---
 
 ## 6. Sui Testnet Deployment Information
@@ -150,7 +159,7 @@ ProcureYeti is deployed, initialized, and verified on **Sui Testnet** (`chain-id
 
 ## 8. Environment Configuration
 
-The frontend references the deployed package ID via environment variables with a safe fallback:
+The frontend reads the package ID from `NEXT_PUBLIC_PROCUREYETI_PACKAGE_ID`. This is optional: if it is unset, `web/app/config.ts` falls back to the deployed testnet package below. To set it explicitly:
 
 1. **Copy the example environment configuration:**
    ```bash
