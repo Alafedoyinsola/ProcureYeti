@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ProcureYeti Web App
 
-## Getting Started
+The Next.js 16 frontend for ProcureYeti: purchase requests, supplier directory, quotation comparison, policy configuration and owner approvals, wired to the `procureyeti` Move package on Sui Testnet.
 
-First, run the development server:
+See the [project README](../README.md) for the full architecture, contract security model and testnet deployment details.
+
+## Run locally
+
+Requires Node.js 20.9+ and a Sui wallet extension set to Testnet.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # optional
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`NEXT_PUBLIC_PROCUREYETI_PACKAGE_ID` is optional. If it is unset, [`app/config.ts`](app/config.ts) falls back to the deployed testnet package `0xc12fc458…390e0a`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm run start` | Serve the production build |
+| `npm run lint` | ESLint |
+| `npx tsc --noEmit` | Type-check |
 
-## Learn More
+## Layout
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Path | Role |
+|---|---|
+| `app/page.tsx` | Workspace shell and navigation |
+| `app/ProcurementWorkspace.tsx`, `SupplierWorkspace.tsx`, `QuotationWorkspace.tsx` | Requests, suppliers and quotes (stored in browser `localStorage`) |
+| `app/PolicyWorkspace.tsx`, `ApprovalWorkspace.tsx` | On-chain policy creation, purchase approval and agent execution |
+| `app/policy-engine.ts` | Off-chain policy evaluation rules |
+| `app/config.ts` | Network, package and object IDs |
+| `app/WalletProvider.tsx`, `DAppKitClientProvider.tsx`, `dapp-kit.ts` | Sui dApp Kit wallet wiring |
